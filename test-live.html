@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار البث المباشر</title>
+<style>
+@font-face{font-family:Cairo;src:url(assets/cairo-400.ttf);font-weight:400}
+@font-face{font-family:Cairo;src:url(assets/cairo-600.ttf);font-weight:600}
+@font-face{font-family:Cairo;src:url(assets/cairo-800.ttf);font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f4f4;color:#1a1a1a;font-family:Cairo,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 50px}
+h1{font-size:19px;font-weight:800;text-align:center}
+.intro{color:#555;font-size:13.5px;text-align:center;margin:8px 0 18px;line-height:1.8}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.num{display:inline-block;background:#128c7e;color:#fff;font-weight:800;font-size:14px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.nm{font-weight:800;font-size:15px}
+.src{color:#888;font-size:12px;margin:4px 0 10px}
+audio{width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>اختبار سيرفرات البث المباشر</h1>
+<p class="intro">دوس تشغيل على كل رقم واستنى ٥ ثواني. لو سمعت صوت، افتكر الرقم. لو مفيش صوت أو المشغل وقف، الرقم ده مش شغال عندك. ابعتلي الأرقام اللي اشتغلت.</p>
+
+<div class="card"><span class="num">١</span><span class="nm">إذاعة القرآن الكريم من القاهرة — المصدر الرسمي</span>
+<div class="src">السيرفر الرسمي بتاع موقع الإذاعة (webvideocore) — متوقع يفشل على شبكتك، للتأكيد</div>
+<audio class="hls" controls preload="none" data-src="https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8"></audio></div>
+
+<div class="card"><span class="num">٢</span><span class="nm">إذاعة القرآن الكريم من القاهرة — ميرور بديل</span>
+<div class="src">نفس إذاعة القاهرة على سيرفر تاني (radiojar)</div>
+<audio controls preload="none" src="https://n12.radiojar.com/8s5u5tpdtwzuv"></audio></div>
+
+<div class="card"><span class="num">٣</span><span class="nm">إذاعة القرآن الكريم — الكويت</span>
+<div class="src">سيرفر mp3islam</div>
+<audio controls preload="none" src="https://radio.mp3islam.com/listen/quran_radio/radio.mp3"></audio></div>
+
+<div class="card"><span class="num">٤</span><span class="nm">إذاعة القرآن الكريم — سلطنة عمان</span>
+<div class="src">سيرفر mgmlcdn</div>
+<audio class="hls" controls preload="none" data-src="https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8"></audio></div>
+
+<div class="card"><span class="num">٥</span><span class="nm">إذاعة القرآن الكريم — صنعاء</span>
+<div class="src">سيرفر streamerr</div>
+<audio controls preload="none" src="https://halo.streamerr.co/listen/quran_kareem/radio.mp3"></audio></div>
+
+<div class="card"><span class="num">٦</span><span class="nm">إذاعة ترتيل — السعودية</span>
+<div class="src">سيرفر trtel.vip</div>
+<audio controls preload="none" src="https://live.trtel.vip/live"></audio></div>
+
+<div class="card"><span class="num">٧</span><span class="nm">تلاوات المنشاوي ورا بعض — مش بث رسمي</span>
+<div class="src">سيرفر qurango</div>
+<audio controls preload="none" src="https://qurango.net/radio/mohammed_siddiq_alminshawi"></audio></div>
+
+<p class="intro">ابعتلي أرقام اللي سمعت فيها صوت قرآن فعلا.</p>
+</div>
+<script src="assets/hls.min.js"></script>
+<script>
+document.querySelectorAll('audio.hls').forEach(function(a){
+  var u = a.getAttribute('data-src');
+  try {
+    if(a.canPlayType('application/vnd.apple.mpegurl')){ a.src = u; }
+    else if(window.Hls && Hls.isSupported()){ var h = new Hls(); h.loadSource(u); h.attachMedia(a); }
+  } catch(e) {}
+});
+</script>
+</body>
+</html>
