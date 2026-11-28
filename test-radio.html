@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجربة البث المباشر — إذاعة القرآن الكريم</title>
+<style>
+@font-face { font-family: 'Cairo'; font-weight: 400; src: url(fonts/cairo-400.ttf) format('truetype'); font-display: swap; }
+@font-face { font-family: 'Cairo'; font-weight: 600; src: url(fonts/cairo-600.ttf) format('truetype'); font-display: swap; }
+@font-face { font-family: 'Cairo'; font-weight: 800; src: url(fonts/cairo-800.ttf) format('truetype'); font-display: swap; }
+:root { --violet: #6d28d9; --soft: #f1ebfd; --ink: #1c1633; --ink2: #5c5670; --hair: #e6e2f0; }
+body { font-family: 'Cairo', Tahoma, sans-serif; background: #faf9fd; color: var(--ink); margin: 0; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 1rem; }
+.head { display: flex; align-items: center; gap: 12px; padding: 16px; margin: 8px 0 14px; border-radius: 16px; background: var(--soft); }
+.head .mark { width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--violet); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+.head h1 { font-size: 18px; font-weight: 800; color: var(--violet); margin: 0; }
+.card { background: #fff; border: 1px solid var(--hair); border-radius: 16px; padding: 14px; margin: 10px 0; }
+.recname { font-weight: 800; font-size: 15px; }
+.recmeta { color: var(--ink2); font-size: 12.5px; margin: 4px 0 10px; }
+audio { width: 100%; }
+a { color: var(--violet); }
+.note { font-size: 12.5px; line-height: 2; }
+.intro { color: var(--ink2); font-size: 14px; }
+#st { font-size: 12px; color: var(--ink2); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head"><div class="mark">ق</div><div><h1>تجربة البث المباشر</h1></div></div>
+<p class="intro">صفحة تجربة صغيرة: دوس تشغيل على أي مشغل تحته وقول لنا أنهي واحد اشتغل على موبايلك. أول واحد هو البث الرسمي لإذاعة القرآن الكريم من القاهرة.</p>
+
+<div class="card">
+<div class="recname">١. البث الرسمي المباشر — إذاعة القرآن الكريم من القاهرة</div>
+<div class="recmeta">نفس مصدر البث اللي بيستخدمه الموقع الرسمي misrquran.gov.eg (بث HLS حي).</div>
+<audio id="live" controls preload="none"></audio>
+<div id="st">جاري تجهيز المشغل...</div>
+<div class="note"><a href="https://misrquran.gov.eg/home">أو افتح الموقع الرسمي نفسه</a></div>
+</div>
+
+<div class="card">
+<div class="recname">٢. إذاعة الشيخ المنشاوي (تسجيلات متتالية)</div>
+<div class="recmeta">بث MP3 من موقع Qurango — تسجيلات المنشاوي ورا بعض، مش البث الرسمي للإذاعة.</div>
+<audio controls preload="none" src="https://qurango.net/radio/mohammed_siddiq_alminshawi"></audio>
+</div>
+
+<div class="card">
+<div class="recname">٣. إذاعة الشيخ عبد الباسط عبد الصمد (تسجيلات متتالية)</div>
+<div class="recmeta">بث MP3 من موقع Qurango — مش البث الرسمي للإذاعة.</div>
+<audio controls preload="none" src="https://qurango.net/radio/abdulbasit_abdulsamad"></audio>
+</div>
+
+<div class="card">
+<div class="recname">٤. إذاعة الشيخ محمود علي البنا (تسجيلات متتالية)</div>
+<div class="recmeta">بث MP3 من موقع Qurango — مش البث الرسمي للإذاعة.</div>
+<audio controls preload="none" src="https://qurango.net/radio/mahmoud_ali__albanna"></audio>
+</div>
+
+<div class="card">
+<div class="recname">لينكات مباشرة (جرب تفتحها)</div>
+<div class="note">
+<a href="https://misrquran.gov.eg/home">الموقع الرسمي لإذاعة القرآن الكريم (فيه المشغل المباشر)</a><br>
+<a href="https://www.maspero.eg/stream/7">صفحة البث المباشر — الهيئة الوطنية للإعلام (ماسبيرو)</a><br>
+<a href="https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8">رابط البث الرسمي المباشر (HLS)</a><br>
+<a href="https://qurango.net/radio/mohammed_siddiq_alminshawi">رابط إذاعة المنشاوي المباشر (MP3)</a>
+</div>
+</div>
+
+<p class="intro"><a href="/">ارجع للصفحة الرئيسية</a></p>
+</div>
+<script src="hls.min.js"></script>
+<script>
+var url = 'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
+var a = document.getElementById('live');
+var st = document.getElementById('st');
+if (window.Hls && Hls.isSupported()) {
+  var h = new Hls();
+  h.loadSource(url);
+  h.attachMedia(a);
+  h.on(Hls.Events.MANIFEST_PARSED, function() { st.textContent = 'المشغل جاهز — دوس تشغيل'; });
+  h.on(Hls.Events.ERROR, function(e, d) { st.textContent = 'البث الرسمي مبيتحملش على شبكتك — جرب المشغلات التانية'; });
+} else if (a.canPlayType('application/vnd.apple.mpegurl')) {
+  a.src = url; st.textContent = 'المشغل جاهز — دوس تشغيل';
+} else {
+  st.textContent = 'متصفحك مش بيدعم التشغيل المباشر هنا — جرب اللينكات تحت';
+}
+</script>
+</body>
+</html>
